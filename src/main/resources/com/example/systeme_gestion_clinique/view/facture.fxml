@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" prefWidth="400" spacing="20"
+      style="-fx-padding: 25; -fx-background-color: #ffffff;"
+       xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systeme_gestion_clinique.controller.FactureController">
+    <Label style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="ENCAISSEMENT" />
+    <Separator />
+
+    <VBox spacing="10">
+        <Label style="-fx-font-weight: bold;" text="Montant Total (FCFA)" />
+        <TextField fx:id="txtMontant" promptText="0.00" style="-fx-font-size: 16; -fx-alignment: center;" />
+
+        <Label style="-fx-font-weight: bold;" text="Mode de Règlement" />
+        <ComboBox fx:id="comboModeReglement" maxWidth="Infinity" onAction="#handleValiderPaiement" promptText="Choisir..." />
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS" />
+
+    <Button maxWidth="Infinity" onAction="#handleFacturer" prefHeight="45" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14;              -fx-font-weight: bold; -fx-cursor: hand;" text="VALIDER ET IMPRIMER PDF" />
+</VBox>

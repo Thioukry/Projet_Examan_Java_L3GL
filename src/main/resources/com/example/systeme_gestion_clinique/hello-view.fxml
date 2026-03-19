@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #ecf0f1;"
+      xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systeme_gestion_clinique.HelloController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+
+    <children>
+        <Label text="GESTION CLINIQUE" textFill="#2c3e50">
+            <font>
+                <Font name="System Bold" size="28.0" />
+            </font>
+        </Label>
+
+        <Label text="Veuillez vous connecter pour accéder au tableau de bord" textFill="#7f8c8d" />
+
+        <Separator prefWidth="200.0" />
+
+        <VBox maxWidth="300.0" spacing="10.0">
+            <children>
+                <Label text="Email / Login" />
+                <TextField fx:id="txtEmail" prefHeight="35.0" promptText="Votre nom d'utilisateur" style="-fx-background-radius: 5;" />
+
+                <Label text="Mot de passe">
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </Label>
+                <PasswordField fx:id="txtPassword" prefHeight="35.0" promptText="••••••••" />
+            </children>
+        </VBox>
+
+        <Button fx:id="btnSeConnecter" mnemonicParsing="false" onAction="#onHelloButtonClick" prefHeight="40.0" prefWidth="300.0" style="-fx-background-color: #3498db; -fx-background-radius: 5; -fx-cursor: hand;" text="Se connecter" textFill="WHITE">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </Button>
+
+        <Label text="© 2026 - Gestion Clinique L3GL" textFill="#bdc3c7">
+            <font>
+                <Font size="10.0" />
+            </font>
+        </Label>
+    </children>
+</VBox>

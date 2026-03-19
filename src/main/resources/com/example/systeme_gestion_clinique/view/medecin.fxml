@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" style="-fx-padding: 20; -fx-background-color: white;"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systeme_gestion_clinique.controller.UserController">
+    <Label text="Gestion du Personnel Médical" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <HBox spacing="15">
+        <VBox spacing="10" prefWidth="300" style="-fx-border-color: #ecf0f1; -fx-padding: 10;">
+            <Label text="Informations Compte" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="txtNom" promptText="Nom Complet"/>
+            <TextField fx:id="txtLogin" promptText="Identifiant (Login)"/>
+            <PasswordField fx:id="txtPassword" promptText="Mot de passe"/>
+            <ComboBox fx:id="comboRole" promptText="Sélectionner Rôle" maxWidth="Infinity"/>
+            <HBox spacing="10">
+                <Button text="Ajouter" onAction="#handleSave" style="-fx-background-color: #27ae60; -fx-text-fill: white;" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Modifier" onAction="#handleUpdate" style="-fx-background-color: #f39c12; -fx-text-fill: white;" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+        </VBox>
+
+        <TableView fx:id="tableUsers" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNom" text="Nom" prefWidth="150"/>
+                <TableColumn fx:id="colLogin" text="Login" prefWidth="120"/>
+                <TableColumn fx:id="colRole" text="Rôle" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </HBox>
+</VBox>

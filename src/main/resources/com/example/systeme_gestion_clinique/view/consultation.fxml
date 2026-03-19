@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systeme_gestion_clinique.controller.ConsultationController">
+    <Label fx:id="lblPatient" text="Consultation" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+    <ComboBox fx:id="comboPatients" prefWidth="200" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+    <Label text="Diagnostic :"/>
+    <TextArea fx:id="txtDiagnostic" prefHeight="100" promptText="Saisir le diagnostic..."/>
+
+    <Label text="Prescription / Médicaments :"/>
+    <TextArea fx:id="txtPrescription" prefHeight="100" promptText="Liste des médicaments..."/>
+
+    <Button text="Terminer et Passer à la Facturation" onAction="#terminerEtFacturer"
+            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 10;"/>
+</VBox>

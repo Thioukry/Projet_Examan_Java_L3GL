@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="599.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.systeme_gestion_clinique.controller.DashboardController">
+
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <Label style="-fx-text-fill: white; -fx-font-weight: bold;" text="MENU" />
+            <Button maxWidth="Infinity" onAction="#showPatients" text="Patients" />
+            <Button maxWidth="Infinity" onAction="#showRendezVous" text="Rendez-vous" />
+            <Button maxWidth="Infinity" onAction="#showConsultation" text="Consultations" />
+            <Button maxWidth="Infinity" onAction="#showFactures" text="Facture" />
+            <Button maxWidth="Infinity" onAction="#showMedecins" text="Medecin" />
+            <Button maxWidth="Infinity" onAction="#showUtilisateurs" text="Gestion Utilisateurs" />
+            <Separator />
+            <Button fx:id="btnDeconnexion" maxWidth="Infinity" onAction="#handleDeconnexion" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Déconnexion" />
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-padding: 20;">
+            <Label style="-fx-font-size: 18px;" text="Bienvenue dans le système de gestion de la clinique" />
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-padding: 5; -fx-background-color: #ecf0f1;">
+            <Label text="Connecté en tant que : " />
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,99 @@
+@startuml
+class com.example.systeme_gestion_clinique.model.RendezVous {
+- Long id
+- LocalDateTime dateHeure
+- StatutRendezVous statut
+- Patient patient
+- Utilisateur medecin
++ {static} RendezVous selectionne
+}
+
+enum com.example.systeme_gestion_clinique.model.enums.StatutPaiement {
++  PAYE
++  NON_PAYE
+}
+
+enum com.example.systeme_gestion_clinique.model.enums.StatutRendezVous {
++  PROGRAMME
++  ANNULE
++  TERMINE
+}
+
+class com.example.systeme_gestion_clinique.model.Utilisateur {
+- Long id
+- String login
+- String nom
+- String prenom
+- String email
+- String password
+- Role role
+}
+
+class com.example.systeme_gestion_clinique.model.Facture {
+- Long id
+- Patient patient
+- LocalDate dateFacture
+- double montant
+- String modePaiement
+- StatutPaiement statut
+- Consultation consultation
++ void setDateFacture(LocalDateTime)
+}
+
+
+enum com.example.systeme_gestion_clinique.model.enums.Role {
++  ADMIN
++  MEDECIN
++  RECEPTIONNISTE
+}
+
+class com.example.systeme_gestion_clinique.model.Consultation {
+- Long id
+- Patient patient
+- Utilisateur medecin
+- RendezVous rendezVous
+- String diagnostic
+- String observations
+- String prescription
+- LocalDateTime dateConsultation
+}
+
+class com.example.systeme_gestion_clinique.model.Medecin {
+- Long id
+- String nom
+- String prenom
+- String specialite
+- String telephone
+- String email
+}
+
+class com.example.systeme_gestion_clinique.model.Patient {
+- Long id
+- String nom
+- String prenom
+- LocalDate dateNaissance
+- String sexe
+- String telephone
+- String adresse
+- String groupeSanguin
+- String antecedentsMedicaux
+}
+
+
+Utilisateur <|-- Medecin
+Utilisateur <|-- RECEPTIONNISTE
+Utilisateur <|-- ADMIN
+
+
+Utilisateur"*" --> "1" Role : possede
+RendezVous "*" -->"1"Patient : concerne
+RendezVous "*" -->  "1"Medecin : est gere par
+RendezVous "1" --> "1" StatutRendezVous : a pour etat
+Consultation "1" --> "1" RendezVous : provient de
+Facture "1" --> "1" Consultation : paye
+Facture "1" --> "1" StatutPaiement : etat du reglement
+
+
+
+
+@enduml

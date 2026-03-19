@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.example.systeme_gestion_clinique.controller.RendezVousController">
+    <Label style="-fx-font-size: 20; -fx-font-weight: bold;" text="Planification des Rendez-vous" />
+
+    <GridPane hgap="15" style="-fx-background-color: #f9f9f9; -fx-padding: 15; -fx-border-radius: 5;" vgap="10">
+        <Label text="Patient :" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="comboPatient" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Médecin :" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <ComboBox fx:id="comboMedecin" prefWidth="200" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+        <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <DatePicker fx:id="datePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Heure (HH:mm) :" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <TextField fx:id="txtHeure" promptText="Ex: 14:30" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+        <Button onAction="#handleEnregistrerRDV" style="-fx-background-color: #3498db;          -fx-text-fill: white;" text="Enregistrer le RDV" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <TableView fx:id="tableRDV" onMouseClicked="#handleTableClick" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDate" prefWidth="150" text="Date &amp; Heure" />
+            <TableColumn fx:id="colPatient" prefWidth="150" text="Patient" />
+            <TableColumn fx:id="colMedecin" prefWidth="150" text="Médecin" />
+            <TableColumn fx:id="colStatut" prefWidth="100" text="Statut" />
+        </columns>
+    </TableView>
+</VBox>

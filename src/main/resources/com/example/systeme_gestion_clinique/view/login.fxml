@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" spacing="20.0" prefHeight="400.0" prefWidth="600.0"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.systeme_gestion_clinique.controller.LoginController"
+      style="-fx-background-color: #f4f4f4;">
+
+    <Text text="Gestion Clinique - Connexion" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <VBox maxWidth="300.0" spacing="10.0">
+        <Label text="Nom d'utilisateur :"/>
+        <TextField  promptText="Entrez votre login"/>
+
+        <Label text="Mot de passe :"/>
+        <PasswordField promptText="Entrez votre mot de passe"/>
+
+        <Button text="Se connecter" onAction="#handleLogin" maxWidth="Infinity"
+                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </VBox>
+
+    <Label fx:id="lblError" textFill="RED"/>
+</VBox>
